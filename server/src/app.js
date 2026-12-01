@@ -1,6 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import { config } from './config/env.js';
+import { testConnection } from './config/database.js';
+import productsRoutes from './modules/products/products.routes.js';
+import { errorHandler } from './middleware/error-handler.js';
 
 const app = express();
 
@@ -11,17 +14,26 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Inventory Management API is healthy',
+// Health check endpoint with database status
+app.get('/api/health', async (req, res) => {
+  const dbHealth = await testConnection();
+
+  const isHealthy = dbHealth.connected;
+  res.status(isHealthy ? 200 : 503).json({
+    success: isHealthy,
+    message: isHealthy
+      ? 'Inventory Management API is healthy'
+      : 'Inventory Management API is running but database is disconnected',
     data: {
-      status: 'healthy',
+      status: isHealthy ? 'healthy' : 'degraded',
+      database: isHealthy ? 'connected' : 'disconnected',
       timestamp: new Date().toISOString()
     }
   });
 });
+
+// Mount Routes
+app.use('/api/products', productsRoutes);
 
 // Fallback 404 for unknown routes
 app.use((req, res) => {
@@ -32,15 +44,7 @@ app.use((req, res) => {
   });
 });
 
-// Global error handler
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({
-    success: false,
-    message: 'Internal server error',
-    code: 'INTERNAL_SERVER_ERROR'
-  });
-});
+// Centralized error handler
+app.use(errorHandler);
 
 export default app;
-

@@ -1,0 +1,65 @@
+{
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "Precision Ball Bearing 608RS",
+      "spec": "ABEC-7 deep groove steel shield",
+      "sku": "BRG-608-RS",
+      "category": "Mechanical",
+      "stock": 4,
+      "minStock": 25,
+      "unit": "pcs",
+      "updated": "12 mins ago",
+      "status": "Critical Low",
+      "zone": "Z-04",
+      "aisle": "R-12",
+      "shelf": "S-01"
+    },
+    {
+      "id": "prod-2",
+      "name": "Stepper Motor NEMA 17 48mm",
+      "spec": "1.8 deg, 2A bipolar 4-wire",
+      "sku": "MTR-NEM-1748",
+      "category": "Electronics",
+      "stock": 82,
+      "minStock": 15,
+      "unit": "pcs",
+      "updated": "1 hour ago",
+      "status": "In Stock",
+      "zone": "Z-02",
+      "aisle": "R-08",
+      "shelf": "S-04"
+    },
+    {
+      "id": "Y-ZyMAODqvg",
+      "name": "Heavy-Duty Linear Rail 20mm",
+      "spec": "Full descriptive specification title for warehouse pick lists.",
+      "sku": "LNR-RAL-2000",
+      "category": "Mechanical",
+      "unit": "pcs",
+      "stock": 100,
+      "minStock": 20,
+      "updated": "Just now",
+      "status": "In Stock",
+      "zone": "Z-04",
+      "aisle": "R-12",
+      "shelf": "S-01"
+    },
+    {
+      "id": "fouKQ9NR2fQ",
+      "name": "tes-1",
+      "spec": "Full descriptive specification title for warehouse pick lists.",
+      "sku": "LNR-SKU-4517",
+      "category": "Mechanical",
+      "unit": "pcs",
+      "stock": 100,
+      "minStock": 20,
+      "updated": "Just now",
+      "status": "In Stock",
+      "zone": "Z-04",
+      "aisle": "R-12",
+      "shelf": "S-01"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

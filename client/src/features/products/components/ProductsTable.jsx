@@ -9,7 +9,6 @@ import {
   SearchX,
   Edit2,
   Trash2,
-  MoreVertical,
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
@@ -305,14 +304,6 @@ export function ProductsTable({
                           title="Delete Product"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-
-                        <button
-                          type="button"
-                          className="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface transition-colors"
-                          title="More Options"
-                        >
-                          <MoreVertical className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </TableCell>
